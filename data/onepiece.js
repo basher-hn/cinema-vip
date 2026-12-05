@@ -2,7 +2,7 @@ const seriesData = {
     title: "ون بيس - One Piece",
     desc: "رحلة لوفي وطاقم قبعة القش للوصول إلى الكنز الأسطوري.",
     episodes: [
-        "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-        "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+        "https://media.w3.org/2010/05/sintel/trailer.mp4",
+        "https://media.w3.org/2010/05/bunny/trailer.mp4"
     ]
 };
