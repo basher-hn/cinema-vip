@@ -70,6 +70,17 @@
             display: block;
             border: none;
         }
+        .auto-next-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            border-radius: 6px;
+            padding: 4px 10px;
+            margin: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
         .episodes-header {
             font-size: 16px;
             font-weight: bold;
@@ -138,6 +149,7 @@
         <div class="glass-box">
             <h2 id="viewTitle" style="margin: 6px; color: #0369a1; font-size: 20px;">جاري التحميل...</h2>
             <div id="currentEpLabel" style="margin: 6px; font-size: 13px; color: #0284c7; font-weight: bold;"></div>
+            <div class="auto-next-badge"><i class='bx bx-fast-forward'></i> التشغيل التلقائي للحلقة التالية مفعّل</div>
             
             <div class="player-container" id="playerArea"></div>
 
@@ -153,10 +165,10 @@
     <script>
         const params = new URLSearchParams(window.location.search);
         const seriesFile = params.get('s');
+        let currentIdx = 0;
 
         if (seriesFile) {
             const script = document.createElement('script');
-            // إضافة توقيت عشوائي لمنع الكاش وجلب أحدث الحلقات دائماً
             script.src = 'data/' + seriesFile + '.js?v=' + new Date().getTime();
             script.onload = function() {
                 initSeriesPage();
@@ -175,30 +187,51 @@
             grid.innerHTML = '';
 
             seriesData.episodes.forEach((link, idx) => {
-                const epNum = idx + 1;
                 const btn = document.createElement('button');
                 btn.className = 'num-btn' + (idx === 0 ? ' playing' : '');
-                btn.innerText = epNum;
+                btn.id = 'ep-btn-' + idx;
+                btn.innerText = idx + 1;
 
                 btn.onclick = function() {
-                    playEpisode(link, epNum);
-                    document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('playing'));
-                    btn.classList.add('playing');
+                    startEpisode(idx, false);
                 };
                 grid.appendChild(btn);
             });
 
             if (seriesData.episodes.length > 0) {
-                playEpisode(seriesData.episodes[0], 1);
+                startEpisode(0, false);
             }
         }
 
-        function playEpisode(url, num) {
-            document.getElementById('currentEpLabel').innerText = 'تشاهد الآن: الحلقة ' + num;
+        function startEpisode(idx, isAutoNext) {
+            currentIdx = idx;
+            const epNum = idx + 1;
+            const url = seriesData.episodes[idx];
+
+            document.getElementById('currentEpLabel').innerText = 'تشاهد الآن: الحلقة ' + epNum;
+
+            // تحديث شكل زر الحلقة النشطة
+            document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('playing'));
+            const activeBtn = document.getElementById('ep-btn-' + idx);
+            if (activeBtn) activeBtn.classList.add('playing');
+
             const area = document.getElementById('playerArea');
 
             if (url.includes('.mp4') || url.includes('.mkv') || url.includes('.webm')) {
-                area.innerHTML = `<video controls muted playsinline preload="metadata" src="${url}"></video>`;
+                area.innerHTML = `<video id="mainVideo" controls ${isAutoNext ? 'autoplay' : ''} muted playsinline preload="metadata" src="${url}"></video>`;
+                
+                const vid = document.getElementById('mainVideo');
+                // عند انتهاء الحلقة الحالية، انتقل تلقائياً للحلقة التالية
+                vid.onended = function() {
+                    if (currentIdx + 1 < seriesData.episodes.length) {
+                        document.getElementById('currentEpLabel').innerText = 'انتهت الحلقة ' + epNum + '.. جاري الانتقال للحلقة ' + (epNum + 1) + '...';
+                        setTimeout(function() {
+                            startEpisode(currentIdx + 1, true);
+                        }, 1500);
+                    } else {
+                        document.getElementById('currentEpLabel').innerText = 'أكملت مشاهدة جميع الحلقات المتوفرة (' + epNum + ')';
+                    }
+                };
             } else {
                 area.innerHTML = `<iframe src="${url}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
             }
