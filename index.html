@@ -1,438 +1,109 @@
-<!DOCTYPE html>
-<html lang="ar">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سينما VIP - الرئيسية</title>
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 45%, #dbeafe 100%);
-            background-attachment: fixed;
-            color: #0f172a;
-            text-align: right;
-        }
-
-        /* الكلاس الزجاجي اللامع 3D */
-        .glass-3d {
-            background: rgba(255, 255, 255, 0.68);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.95);
-            border-bottom: 3px solid rgba(2, 132, 199, 0.35);
-            border-radius: 6px;
-            padding: 8px;
-            margin: 6px;
-            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.12), inset 0 2px 2px #ffffff;
-            transition: all 0.3s ease;
-        }
-
-        /* الهيدر العلوي */
-        .navbar {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.85);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 3px solid #0284c7;
-        }
-
-        .brand-title {
-            font-size: 24px;
-            font-weight: 900;
-            background: linear-gradient(90deg, #0369a1, #0ea5e9, #38bdf8, #0369a1);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: flowText 4s ease infinite;
-            display: inline-block;
-            margin: 4px 0;
-            letter-spacing: 0.5px;
-        }
-
-        @keyframes flowText {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .search-bar {
-            width: 92%;
-            max-width: 440px;
-            padding: 8px 14px;
-            margin: 6px;
-            border-radius: 6px;
-            border: 1px solid #bae6fd;
-            background: rgba(255, 255, 255, 0.95);
-            font-size: 14px;
-            color: #0f172a;
-            outline: none;
-            text-align: right;
-            box-shadow: inset 0 2px 5px rgba(2, 132, 199, 0.06);
-        }
-
-        .search-bar:focus {
-            border-color: #0284c7;
-            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
-        }
-
-        /* شريط التصنيفات */
-        .tabs-row {
-            text-align: center;
-            margin: 4px 0;
-        }
-
-        .tab-btn {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.9);
-            color: #0369a1;
-            border: 1px solid #e0f2fe;
-            border-bottom: 3px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 8px 14px;
-            margin: 6px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .tab-btn:hover, .tab-btn.active {
-            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-            color: #ffffff;
-            border-color: #0284c7;
-            border-bottom-color: #0369a1;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 12px rgba(2, 132, 199, 0.25);
-        }
-
-        /* الحاوية الرئيسية */
-        .page-container {
-            max-width: 1050px;
-            margin: 0 auto;
-            padding: 6px;
-            text-align: center;
-        }
-
-        /* بنر العرض المميز المتحرك (Hero Slider) */
-        .hero-slider {
-            position: relative;
-            max-width: 960px;
-            margin: 6px auto 12px auto;
-            overflow: hidden;
-            text-align: right;
-            background: linear-gradient(120deg, rgba(255,255,255,0.85), rgba(224,242,254,0.85));
-        }
-
-        .hero-content {
-            padding: 8px;
-        }
-
-        .hero-poster {
-            float: right;
-            width: 130px;
-            height: 185px;
-            border-radius: 6px;
-            object-fit: cover;
-            margin: 6px;
-            border: 2px solid #ffffff;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
-        }
-
-        .hero-info {
-            overflow: hidden;
-            padding: 8px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: #f59e0b;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: bold;
-            padding: 4px 10px;
-            border-radius: 6px;
-            margin-bottom: 6px;
-        }
-
-        .hero-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #0f172a;
-            margin: 4px 0 6px 0;
-        }
-
-        .hero-desc {
-            font-size: 13px;
-            color: #475569;
-            line-height: 1.5;
-            margin-bottom: 10px;
-            max-height: 40px;
-            overflow: hidden;
-        }
-
-        .hero-watch-btn {
-            display: inline-block;
-            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-            color: #ffffff;
-            border-bottom: 3px solid #0369a1;
-            border-radius: 6px;
-            padding: 8px 18px;
-            font-size: 13px;
-            font-weight: bold;
-            text-decoration: none;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-        }
-
-        /* عنوان القسم */
-        .section-heading {
-            text-align: right;
-            font-size: 17px;
-            font-weight: bold;
-            color: #0369a1;
-            margin: 10px 8px 4px 8px;
-            padding-bottom: 6px;
-            border-bottom: 2px solid rgba(2, 132, 199, 0.2);
-        }
-
-        /* بطاقة المسلسل 3D الزجاجية */
-        .series-box {
-            display: inline-block;
-            vertical-align: top;
-            width: 220px;
-            text-decoration: none;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .series-box:hover {
-            transform: translateY(-6px);
-            border-bottom-color: #0284c7;
-            box-shadow: 0 15px 30px rgba(2, 132, 199, 0.22), inset 0 2px 3px #ffffff;
-        }
-
-        /* لمعة زجاجية متحركة عند التمرير */
-        .series-box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
-            transform: skewX(-25deg);
-            transition: 0.6s;
-            z-index: 2;
-        }
-
-        .series-box:hover::before {
-            left: 150%;
-        }
-
-        .poster-box {
-            position: relative;
-            width: 100%;
-            height: 280px;
-            border-radius: 6px;
-            overflow: hidden;
-            background: #cbd5e1;
-        }
-
-        .poster-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .series-box:hover .poster-box img {
-            transform: scale(1.07);
-        }
-
-        /* شارة التقييم */
-        .star-tag {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            background: rgba(255, 255, 255, 0.9);
-            color: #d97706;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: bold;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-            z-index: 3;
-        }
-
-        /* زر تشغيل دائري وسط الصورة */
-        .play-circle {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.85);
-            width: 48px;
-            height: 48px;
-            line-height: 48px;
-            text-align: center;
-            background: rgba(2, 132, 199, 0.9);
-            color: #ffffff;
-            border-radius: 50%;
-            font-size: 26px;
-            border: 2px solid #ffffff;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            opacity: 0;
-            transition: 0.3s ease;
-            z-index: 3;
-        }
-
-        .series-box:hover .play-circle {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
-
-        .s-title {
-            font-size: 15px;
-            font-weight: bold;
-            color: #0f172a;
-            margin: 8px 0 6px 0;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            text-align: center;
-        }
-
-        .s-footer {
-            background: rgba(224, 242, 254, 0.85);
-            color: #0369a1;
-            border-radius: 6px;
-            padding: 6px;
-            font-size: 12px;
-            font-weight: bold;
-            text-align: center;
-            border: 1px solid #bae6fd;
-        }
-
-        @media (max-width: 520px) {
-            .series-box {
-                width: 45%;
-                margin: 6px 4px;
-            }
-            .poster-box {
-                height: 205px;
-            }
-            .hero-poster {
-                width: 105px;
-                height: 150px;
-            }
-            .hero-title {
-                font-size: 17px;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- الهيدر العلوي -->
-    <div class="glass-3d navbar">
-        <div class="brand-title"><i class='bx bxs-movie-play'></i> سينما VIP</div>
-        <div>
-            <input type="text" id="searchBox" class="search-bar" placeholder="ابحث عن مسلسلك المفضل..." onkeyup="filterList()">
-            <div class="tabs-row">
-                <span class="tab-btn active" onclick="changeCat('all', this)"><i class='bx bx-grid-alt'></i> الكل</span>
-                <span class="tab-btn" onclick="changeCat('action', this)"><i class='bx bxs-hot'></i> أكشن</span>
-                <span class="tab-btn" onclick="changeCat('drama', this)"><i class='bx bx-tv'></i> دراما</span>
-                <span class="tab-btn" onclick="changeCat('anime', this)"><i class='bx bx-ghost'></i> أنمي</span>
-            </div>
-        </div>
-    </div>
-
-    <div class="page-container">
-        <!-- بنر العرض المميز المتحرك -->
-        <div class="glass-3d hero-slider" id="heroBanner"></div>
-
-        <!-- عنوان الشبكة -->
-        <div class="section-heading"><i class='bx bx-collection'></i> أحدث المسلسلات المضافة</div>
-
-        <!-- شبكة البطاقات -->
-        <div id="cardsContainer"></div>
-    </div>
-
-    <script src="data/list.js?v=2"></script>
     <script>
-        let selectedCat = 'all';
-        let heroIndex = 0;
+        // تحميل قائمة المسلسلات بدون كاش
+        document.write('<script src="data/list.js?v=' + new Date().getTime() + '"><\/script>');
+    </script>
+    <script>
+        let currentCat = 'all';
+        let slideIndex = 0;
 
-        // تشغيل البنر المميز المتقلب تلقائياً
-        function updateHero() {
-            if (typeof allSeries === 'undefined' || allSeries.length === 0) return;
-            const item = allSeries[heroIndex];
-            const banner = document.getElementById('heroBanner');
-            
-            banner.innerHTML = `
+        // دالة تجلب عدد الحلقات الحقيقي من ملف كل مسلسل تلقائياً
+        function syncEpisodeCounts() {
+            let loaded = 0;
+            if (!allSeries || allSeries.length === 0) return;
+
+            allSeries.forEach((item) => {
+                const s = document.createElement('script');
+                s.src = 'data/' + item.file + '.js?v=' + new Date().getTime();
+                s.onload = function() {
+                    if (typeof seriesData !== 'undefined' && seriesData.episodes) {
+                        item.count = seriesData.episodes.length;
+                    }
+                    loaded++;
+                    if (loaded === allSeries.length) {
+                        renderUI();
+                    }
+                };
+                s.onerror = function() {
+                    loaded++;
+                    if (loaded === allSeries.length) {
+                        renderUI();
+                    }
+                };
+                document.body.appendChild(s);
+            });
+        }
+
+        function renderUI() {
+            buildHero();
+            renderGrid();
+        }
+
+        function buildHero() {
+            const hero = document.getElementById('heroSlider');
+            if (!hero || allSeries.length === 0) return;
+            const item = allSeries[slideIndex % allSeries.length];
+            hero.innerHTML = `
                 <div class="hero-content">
-                    <img src="${item.poster}" class="hero-poster" alt="${item.title}">
                     <div class="hero-info">
-                        <span class="hero-badge"><i class='bx bxs-star'></i> الأكثر مشاهدة</span>
-                        <div class="hero-title">${item.title}</div>
-                        <div class="hero-desc">${item.desc || 'شاهد جميع الحلقات بجودة عالية وبدون تقطيع.'}</div>
-                        <a href="watch.html?s=${item.file}" class="hero-watch-btn"><i class='bx bx-play'></i> مشاهدة الحلقات (${item.count})</a>
+                        <span class="badge-top"><i class='bx bxs-star'></i> الأكثر مشاهدة</span>
+                        <h2 class="hero-title">${item.title}</h2>
+                        <p class="hero-desc">${item.desc}</p>
+                        <a href="watch.html?s=${item.file}" class="hero-btn">
+                            <i class='bx bx-play'></i> مشاهدة الحلقات (${item.count})
+                        </a>
                     </div>
-                    <div style="clear: both;"></div>
+                    <div class="hero-poster">
+                        <img src="${item.poster}" alt="${item.title}">
+                    </div>
                 </div>
             `;
-            heroIndex = (heroIndex + 1) % allSeries.length;
         }
 
-        // عرض البطاقات
-        function drawCards(items) {
-            const container = document.getElementById('cardsContainer');
-            container.innerHTML = '';
+        function renderGrid() {
+            const grid = document.getElementById('seriesGrid');
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            grid.innerHTML = '';
 
-            items.forEach(s => {
-                container.innerHTML += `
-                    <a href="watch.html?s=${s.file}" class="glass-3d series-box">
-                        <div class="poster-box">
-                            <img src="${s.poster}" alt="${s.title}">
-                            <span class="star-tag"><i class='bx bxs-star'></i> ${s.rating || '9.0'}</span>
-                            <span class="play-circle"><i class='bx bx-play'></i></span>
+            allSeries.forEach(item => {
+                const matchCat = (currentCat === 'all' || item.cat === currentCat);
+                const matchSearch = item.title.toLowerCase().includes(query);
+
+                if (matchCat && matchSearch) {
+                    const card = document.createElement('div');
+                    card.className = 'series-card';
+                    card.onclick = () => location.href = 'watch.html?s=' + item.file;
+                    card.innerHTML = `
+                        <div class="poster-wrap">
+                            <span class="rating-tag"><i class='bx bxs-star'></i> ${item.rating}</span>
+                            <img src="${item.poster}" alt="${item.title}">
+                            <div class="card-overlay">
+                                <div class="card-title">${item.title}</div>
+                                <div class="card-meta">${item.year} • ${item.count} حلقات متوفرة</div>
+                            </div>
                         </div>
-                        <div class="s-title">${s.title}</div>
-                        <div class="s-footer"><i class='bx bx-film'></i> ${s.count} حلقات متوفرة</div>
-                    </a>
-                `;
+                    `;
+                    grid.appendChild(card);
+                }
             });
         }
 
-        function changeCat(cat, el) {
-            selectedCat = cat;
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            el.classList.add('active');
-            filterList();
+        function filterCat(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderGrid();
         }
 
-        function filterList() {
-            const txt = document.getElementById('searchBox').value.toLowerCase();
-            const res = allSeries.filter(s => {
-                const matchCat = (selectedCat === 'all' || s.cat === selectedCat);
-                const matchTxt = s.title.toLowerCase().includes(txt);
-                return matchCat && matchTxt;
-            });
-            drawCards(res);
+        function filterSeries() {
+            renderGrid();
         }
 
-        if (typeof allSeries !== 'undefined') {
-            drawCards(allSeries);
-            updateHero();
-            setInterval(updateHero, 4500); // تقليب البنر كل 4.5 ثواني
-        }
+        // تشغيل المزامنة التلقائية وتدوير السلايدر
+        syncEpisodeCounts();
+        setInterval(() => {
+            slideIndex++;
+            buildHero();
+        }, 4500);
     </script>
 </body>
 </html>
