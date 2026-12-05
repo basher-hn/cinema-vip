@@ -1,1 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سينما VIP - الرئيسية</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(120deg, #f8fafc 0%, #e0f2fe 50%, #f1f5f9 100%);
+            background-attachment: fixed;
+            color: #1e293b; text-align: right;
+        }
+        .glass-box {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid #ffffff; border-bottom: 3px solid #cbd5e1;
+            border-radius: 6px; padding: 8px; margin: 6px;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+            transition: all 0.25s ease;
+        }
+        .top-bar {
+            text-align: center; background: rgba(255, 255, 255, 0.85);
+            position: sticky; top: 0; z-index: 100; border-bottom: 3px solid #0284c7;
+        }
+        .logo-text {
+            font-size: 22px; font-weight: bold;
+            background: linear-gradient(90deg, #0369a1, #0ea5e9, #0369a1);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite; display: inline-block; margin: 4px 0;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+        .search-input {
+            width: 92%; max-width: 420px; padding: 8px 12px; margin: 6px;
+            border-radius: 6px; border: 1px solid #bae6fd; background: #ffffff;
+            font-size: 14px; outline: none; text-align: right;
+        }
+        .cats-wrap { text-align: center; margin: 6px 0; }
+        .cat-item {
+            display: inline-block; background: #ffffff; color: #334155;
+            border: 1px solid #e2e8f0; border-bottom: 3px solid #cbd5e1;
+            border-radius: 6px; padding: 8px 16px; margin: 6px;
+            font-size: 13px; font-weight: bold; cursor: pointer; transition: 0.2s;
+        }
+        .cat-item:hover, .cat-item.active {
+            background: #0284c7; color: #ffffff; border-color: #0284c7; border-bottom-color: #0369a1;
+        }
+        .main-wrapper { max-width: 1080px; margin: 0 auto; padding: 6px; text-align: center; }
+        .card {
+            display: inline-block; vertical-align: top; width: 215px;
+            cursor: pointer; text-align: center; text-decoration: none;
+        }
+        .card:hover {
+            transform: translateY(-5px); border-bottom-color: #0284c7;
+            box-shadow: 0 12px 24px rgba(2, 132, 199, 0.15);
+        }
+        .card-img {
+            width: 100%; height: 270px; border-radius: 6px;
+            object-fit: cover; display: block; background: #e2e8f0;
+        }
+        .card-name {
+            font-size: 15px; font-weight: bold; color: #0f172a;
+            margin: 8px 0 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .card-info {
+            font-size: 12px; color: #0284c7; font-weight: bold;
+            background: #f0f9ff; border-radius: 6px; padding: 4px; margin-top: 4px;
+        }
+        @media (max-width: 520px) {
+            .card { width: 45%; margin: 6px 4px; }
+            .card-img { height: 195px; }
+        }
+    </style>
+</head>
+<body>
 
+    <div class="glass-box top-bar">
+        <div class="logo-text"><i class='bx bxs-film'></i> سينما VIP</div>
+        <div>
+            <input type="text" id="searchBox" class="search-input" placeholder="اكتب اسم المسلسل للبحث..." onkeyup="filterList()">
+            <div class="cats-wrap">
+                <span class="cat-item active" onclick="changeCat('all', this)">الكل</span>
+                <span class="cat-item" onclick="changeCat('action', this)">أكشن</span>
+                <span class="cat-item" onclick="changeCat('drama', this)">دراما</span>
+                <span class="cat-item" onclick="changeCat('anime', this)">أنمي</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-wrapper" id="cardsContainer"></div>
+
+    <!-- استدعاء ملف قائمة المسلسلات -->
+    <script src="data/list.js"></script>
+    <script>
+        let selectedCat = 'all';
+
+        function drawCards(items) {
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+            items.forEach(s => {
+                container.innerHTML += `
+                    <a href="watch.html?s=${s.file}" class="glass-box card">
+                        <img src="${s.poster}" class="card-img" alt="${s.title}">
+                        <div class="card-name">${s.title}</div>
+                        <div class="card-info"><i class='bx bx-play-circle'></i> ${s.count} حلقة</div>
+                    </a>
+                `;
+            });
+        }
+
+        function changeCat(cat, el) {
+            selectedCat = cat;
+            document.querySelectorAll('.cat-item').forEach(btn => btn.classList.remove('active'));
+            el.classList.add('active');
+            filterList();
+        }
+
+        function filterList() {
+            const txt = document.getElementById('searchBox').value.toLowerCase();
+            const res = allSeries.filter(s => {
+                const matchCat = (selectedCat === 'all' || s.cat === selectedCat);
+                const matchTxt = s.title.toLowerCase().includes(txt);
+                return matchCat && matchTxt;
+            });
+            drawCards(res);
+        }
+
+        if (typeof allSeries !== 'undefined') {
+            drawCards(allSeries);
+        }
+    </script>
+</body>
+</html>
