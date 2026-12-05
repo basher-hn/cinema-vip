@@ -88,12 +88,10 @@
     </div>
 
     <script>
-        // قراءة اسم المسلسل من الرابط
         const params = new URLSearchParams(window.location.search);
         const seriesFile = params.get('s');
 
         if (seriesFile) {
-            // تحميل ملف المسلسل المستقل من مجلد data
             const script = document.createElement('script');
             script.src = 'data/' + seriesFile + '.js';
             script.onload = function() {
@@ -131,15 +129,14 @@
             }
         }
 
-        // دالة تشغيل ذكية تدعم الروابط المباشرة (.mp4) والتضمين (iframe)
         function playEpisode(url, num) {
             document.getElementById('currentEpLabel').innerText = 'تشاهد الآن: الحلقة ' + num;
             const area = document.getElementById('playerArea');
 
             if (url.includes('.mp4') || url.includes('.mkv') || url.includes('.webm')) {
-                area.innerHTML = `<video controls autoplay playsinline src="${url}"></video>`;
+                area.innerHTML = `<video controls muted playsinline preload="metadata" src="${url}"></video>`;
             } else {
-                area.innerHTML = `<iframe src="${url}" allowfullscreen></iframe>`;
+                area.innerHTML = `<iframe src="${url}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
             }
         }
     </script>
