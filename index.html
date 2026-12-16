@@ -1,376 +1,283 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سينما VIP - مشاهدة المسلسلات والأنمي</title>
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(120deg, #f8fafc 0%, #e0f2fe 50%, #f1f5f9 100%);
-            background-attachment: fixed;
-            color: #1e293b;
-            text-align: right;
-        }
-        .glass-box {
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid #ffffff;
-            border-bottom: 3px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 8px;
-            margin: 6px;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-        }
-        .header-box {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.88);
-            border-bottom: 3px solid #0284c7;
-        }
-        .logo-title {
-            font-size: 22px;
-            font-weight: bold;
-            color: #0284c7;
-            margin: 6px;
-            text-shadow: 0 1px 0 #ffffff;
-        }
-        .search-input {
-            width: 94%;
-            max-width: 500px;
-            background: rgba(255, 255, 255, 0.92);
-            color: #0f172a;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 8px;
-            margin: 6px;
-            font-size: 14px;
-            text-align: right;
-            outline: none;
-        }
-        .search-input:focus {
-            border-color: #0284c7;
-            box-shadow: 0 0 8px rgba(2, 132, 199, 0.25);
-        }
-        .cats-bar {
-            text-align: center;
-            margin: 6px 0;
-        }
-        .cat-btn {
-            display: inline-block;
-            background: #ffffff;
-            color: #334155;
-            border: 1px solid #cbd5e1;
-            border-bottom: 3px solid #94a3b8;
-            border-radius: 6px;
-            padding: 8px 16px;
-            margin: 6px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .cat-btn.active, .cat-btn:hover {
-            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-            color: #ffffff;
-            border-color: #0284c7;
-            border-bottom: 3px solid #0369a1;
-        }
-        .main-wrap {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 4px;
-        }
-        .hero-box {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid #ffffff;
-            border-bottom: 3px solid #38bdf8;
-            border-radius: 6px;
-            padding: 8px;
-            margin: 6px;
-            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.1);
-        }
-        .hero-poster-box {
-            display: inline-block;
-            vertical-align: middle;
-            width: 34%;
-            max-width: 160px;
-            margin: 6px;
-        }
-        .hero-poster-box img {
-            width: 100%;
-            height: 210px;
-            object-fit: cover;
-            border-radius: 6px;
-            border: 2px solid #ffffff;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
-        }
-        .hero-text-box {
-            display: inline-block;
-            vertical-align: middle;
-            width: 58%;
-            text-align: right;
-            padding: 8px;
-            margin: 6px;
-        }
-        .hot-badge {
-            display: inline-block;
-            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
-            color: #ffffff;
-            border-radius: 6px;
-            padding: 4px 10px;
-            margin: 4px 0;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .hero-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #0f172a;
-            margin: 6px 0;
-        }
-        .hero-desc {
-            font-size: 13px;
-            color: #475569;
-            margin: 6px 0;
-            line-height: 1.5;
-        }
-        .watch-now-btn {
-            display: inline-block;
-            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-            color: #ffffff;
-            text-decoration: none;
-            border: 1px solid #0284c7;
-            border-bottom: 3px solid #0369a1;
-            border-radius: 6px;
-            padding: 8px 18px;
-            margin: 6px 0;
-            font-size: 14px;
-            font-weight: bold;
-            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
-        }
-        .section-heading {
-            font-size: 17px;
-            font-weight: bold;
-            color: #0369a1;
-            padding: 8px;
-            margin: 6px;
-        }
-        .cards-area {
-            text-align: center;
-        }
-        .series-card {
-            display: inline-block;
-            vertical-align: top;
-            width: 45%;
-            max-width: 220px;
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid #ffffff;
-            border-bottom: 3px solid #94a3b8;
-            border-radius: 6px;
-            padding: 8px;
-            margin: 6px;
-            text-align: right;
-            cursor: pointer;
-            box-shadow: 0 6px 15px rgba(15, 23, 42, 0.08);
-            transition: transform 0.2s;
-        }
-        .series-card:hover {
-            transform: translateY(-4px);
-            border-bottom-color: #0284c7;
-        }
-        .poster-holder {
-            position: relative;
-            width: 100%;
-            height: 230px;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-        .poster-holder img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .rate-pill {
-            position: absolute;
-            top: 6px;
-            right: 6px;
-            background: rgba(255, 255, 255, 0.92);
-            color: #d97706;
-            border-radius: 6px;
-            padding: 4px 8px;
-            font-size: 12px;
-            font-weight: bold;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-        }
-        .card-title {
-            font-size: 15px;
-            font-weight: bold;
-            color: #0f172a;
-            margin: 8px 0 4px 0;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .card-info {
-            font-size: 12px;
-            color: #0284c7;
-            font-weight: bold;
-            margin: 4px 0;
-        }
-        @media (max-width: 520px) {
-            .hero-poster-box {
-                width: 36%;
-            }
-            .hero-poster-box img {
-                height: 170px;
-            }
-            .hero-text-box {
-                width: 54%;
-                padding: 4px;
-            }
-            .hero-title {
-                font-size: 16px;
-            }
-            .series-card {
-                width: 44%;
-                padding: 6px;
-                margin: 5px;
-            }
-            .poster-holder {
-                height: 185px;
-            }
-        }
-    </style>
+    <title>سينما VIP - تطبيق الأفلام القصيرة والمسلسلات</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <div class="glass-box header-box">
-        <div class="logo-title"><i class='bx bxs-movie-play'></i> سينما VIP</div>
-        <input type="text" id="searchInput" class="search-input" onkeyup="renderGrid()" placeholder="ابحث عن مسلسلك المفضل...">
-        <div class="cats-bar">
-            <button class="cat-btn active" onclick="filterCat('all', this)"><i class='bx bx-grid-alt'></i> الكل</button>
-            <button class="cat-btn" onclick="filterCat('action', this)"><i class='bx bxs-hot'></i> أكشن</button>
-            <button class="cat-btn" onclick="filterCat('drama', this)"><i class='bx bx-tv'></i> دراما</button>
-            <button class="cat-btn" onclick="filterCat('anime', this)"><i class='bx bx-happy-beaming'></i> أنمي</button>
+    <header class="top-navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon"><i class="bx bxs-movie-play"></i></div>
+            <div class="brand-text">
+                <span class="brand-name">سينما VIP</span>
+                <span class="brand-sub">أفلام قصيرة ومسلسلات</span>
+            </div>
+        </a>
+
+        <div class="search-wrap">
+            <i class="bx bx-search search-ico"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن فيلم قصير أو مسلسل...">
+            <button id="clearSearch" class="search-clear" title="مسح"><i class="bx bx-x"></i></button>
         </div>
-    </div>
 
-    <div class="main-wrap">
-        <div class="hero-box" id="heroSlider"></div>
+        <nav class="desktop-nav">
+            <a href="index.html" class="nav-link active"><i class="bx bxs-home-smile"></i> الرئيسية</a>
+            <a href="shorts.html" class="nav-link"><i class="bx bxs-videos"></i> شورتس</a>
+            <a href="favorites.html" class="nav-link"><i class="bx bxs-bookmark-heart"></i> مفضلتي</a>
+        </nav>
+    </header>
 
-        <div class="section-heading"><i class='bx bx-layer'></i> أحدث المسلسلات المضافة</div>
-        <div class="cards-area" id="seriesGrid"></div>
-    </div>
+    <main class="container">
+        <!-- التصنيفات -->
+        <div class="cats-scroll" id="catsBar">
+            <button class="cat-pill active" data-cat="all"><i class="bx bx-grid-alt"></i> الكل</button>
+            <button class="cat-pill" data-cat="action"><i class="bx bxs-hot"></i> أكشن</button>
+            <button class="cat-pill" data-cat="anime"><i class="bx bx-happy-beaming"></i> أنمي</button>
+            <button class="cat-pill" data-cat="drama"><i class="bx bx-tv"></i> دراما</button>
+            <button class="cat-pill" data-cat="shorts"><i class="bx bx-film"></i> أفلام قصيرة</button>
+        </div>
 
-    <script>
-        document.write('<script src="data/list.js?v=' + new Date().getTime() + '"><\/script>');
-    </script>
+        <!-- الهيرو المميز -->
+        <section class="glass-3d hero-card" id="heroSlider"></section>
+        <div class="hero-dots" id="heroDots"></div>
+
+        <!-- قسم متابعة المشاهدة (يظهر تلقائياً عند وجود سجل) -->
+        <section id="continueSection" style="display: none;">
+            <div class="section-header">
+                <h2 class="section-title"><i class="bx bx-history"></i> تابع المشاهدة</h2>
+                <a href="favorites.html" class="section-count" style="text-decoration:none;">عرض الكل</a>
+            </div>
+            <div class="continue-row" id="continueRow"></div>
+        </section>
+
+        <!-- أحدث الأعمال -->
+        <div class="section-header">
+            <h2 class="section-title"><i class="bx bxs-flame"></i> مكتبة الأفلام والمسلسلات</h2>
+            <span class="section-count" id="resultsCount">0 أعمال</span>
+        </div>
+
+        <section class="series-grid" id="seriesGrid"></section>
+    </main>
+
+    <!-- شريط التطبيق السفلي للموبايل -->
+    <nav class="bottom-dock">
+        <a href="index.html" class="dock-item active">
+            <i class="bx bxs-home-smile"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="shorts.html" class="dock-item">
+            <i class="bx bxs-videos"></i>
+            <span>شورتس</span>
+        </a>
+        <a href="favorites.html" class="dock-item">
+            <span class="dock-badge fav-badge-count">0</span>
+            <i class="bx bxs-bookmark-heart"></i>
+            <span>مفضلتي</span>
+        </a>
+    </nav>
+
+    <script src="data/list.js"></script>
+    <script src="js/app.js"></script>
     <script>
         let currentCat = 'all';
         let slideIndex = 0;
+        let sliderTimer = null;
 
-        function syncEpisodeCounts() {
-            if (typeof allSeries === 'undefined' || allSeries.length === 0) return;
-            let index = 0;
-
-            function loadNext() {
-                if (index >= allSeries.length) {
-                    buildHero();
-                    renderGrid();
-                    return;
-                }
-                const item = allSeries[index];
-                const s = document.createElement('script');
-                s.src = 'data/' + item.file + '.js?v=' + new Date().getTime();
-                s.onload = function() {
-                    if (typeof seriesData !== 'undefined' && seriesData.episodes) {
-                        item.count = seriesData.episodes.length;
-                    }
-                    index++;
-                    loadNext();
-                };
-                s.onerror = function() {
-                    index++;
-                    loadNext();
-                };
-                document.body.appendChild(s);
-            }
-            loadNext();
-        }
+        const searchInput = document.getElementById('searchInput');
+        const clearSearch = document.getElementById('clearSearch');
 
         function buildHero() {
             const hero = document.getElementById('heroSlider');
-            if (!hero || typeof allSeries === 'undefined' || allSeries.length === 0) return;
-            const item = allSeries[slideIndex % allSeries.length];
+            const dotsWrap = document.getElementById('heroDots');
+            if (!hero || typeof allSeries === 'undefined' || !allSeries.length) return;
+
+            const safeIdx = slideIndex % allSeries.length;
+            const item = allSeries[safeIdx];
+            const saved = CinemaApp.isFav(item.file);
+
             hero.innerHTML = `
-                <div class="hero-text-box">
-                    <span class="hot-badge">الأكثر مشاهدة <i class='bx bxs-star'></i></span>
-                    <div class="hero-title">${item.title}</div>
-                    <div class="hero-desc">${item.desc}</div>
-                    <a href="watch.html?s=${item.file}" class="watch-now-btn">
-                        مشاهدة الحلقات (${item.count}) <i class='bx bx-play'></i>
-                    </a>
+                <div class="hero-glow"></div>
+                <div style="position:relative;z-index:2;">
+                    <div class="hero-badges">
+                        <span class="vip-badge"><i class="bx bxs-crown"></i> VIP مميز</span>
+                        <span class="soft-pill"><i class="bx bxs-star" style="color:#f59e0b;"></i> ${item.rating}</span>
+                        <span class="soft-pill">${item.year}</span>
+                    </div>
+                    <h1 class="hero-title">${item.title}</h1>
+                    <p class="hero-desc">${item.desc}</p>
+                    <div class="hero-actions">
+                        <a href="watch.html?s=${item.file}" class="btn-3d btn-primary">
+                            <i class="bx bx-play" style="font-size:20px;"></i> مشاهدة الآن (${item.count})
+                        </a>
+                        <button class="btn-3d ${saved ? 'btn-pink' : 'btn-glass'}" onclick="toggleHeroFav('${item.file}')">
+                            <i class="bx ${saved ? 'bxs-bookmark-heart' : 'bx-bookmark-plus'}" style="font-size:18px;"></i>
+                            ${saved ? 'في المفضلة' : 'أضف للمفضلة'}
+                        </button>
+                    </div>
                 </div>
-                <div class="hero-poster-box">
-                    <img src="${item.poster}" alt="${item.title}">
+                <div class="hero-poster-wrap">
+                    <img src="${item.poster}" alt="${item.title}" class="hero-poster">
                 </div>
             `;
+
+            dotsWrap.innerHTML = allSeries.map((_, i) => `
+                <button class="hero-dot ${i === safeIdx ? 'active' : ''}" onclick="goToSlide(${i})" aria-label="الشريحة ${i + 1}"></button>
+            `).join('');
+        }
+
+        function goToSlide(i) {
+            slideIndex = i;
+            buildHero();
+            restartSlider();
+        }
+
+        function restartSlider() {
+            clearInterval(sliderTimer);
+            sliderTimer = setInterval(() => {
+                slideIndex++;
+                buildHero();
+            }, 5500);
+        }
+
+        function toggleHeroFav(file) {
+            CinemaApp.toggleFav(file);
+            buildHero();
+            renderGrid();
+        }
+
+        function renderContinueWatching() {
+            const section = document.getElementById('continueSection');
+            const row = document.getElementById('continueRow');
+            const hist = CinemaApp.getHistory();
+            if (!hist.length || typeof allSeries === 'undefined') {
+                section.style.display = 'none';
+                return;
+            }
+
+            const itemsHTML = hist.map(h => {
+                const item = allSeries.find(s => s.file === h.file);
+                if (!item) return '';
+                const epNum = (h.epIndex || 0) + 1;
+                return `
+                    <a href="watch.html?s=${item.file}&ep=${epNum}" class="glass-3d continue-card">
+                        <img src="${item.poster}" alt="${item.title}">
+                        <div style="min-width:0;">
+                            <div style="font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</div>
+                            <div style="font-size:12px;color:var(--primary-dark);font-weight:800;margin:3px 0;">الحلقة ${epNum}</div>
+                            <span class="soft-pill" style="padding:2px 8px;font-size:11px;"><i class="bx bx-play"></i> استكمال</span>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+
+            if (itemsHTML.trim()) {
+                row.innerHTML = itemsHTML;
+                section.style.display = 'block';
+            }
         }
 
         function renderGrid() {
             const grid = document.getElementById('seriesGrid');
+            const countEl = document.getElementById('resultsCount');
             if (!grid || typeof allSeries === 'undefined') return;
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            grid.innerHTML = '';
 
-            allSeries.forEach(item => {
-                const matchCat = (currentCat === 'all' || item.cat === currentCat);
-                const matchSearch = item.title.toLowerCase().includes(query);
+            const query = searchInput.value.trim().toLowerCase();
+            clearSearch.style.display = query ? 'flex' : 'none';
 
-                if (matchCat && matchSearch) {
-                    const card = document.createElement('div');
-                    card.className = 'series-card';
-                    card.onclick = function() {
-                        location.href = 'watch.html?s=' + item.file;
-                    };
-                    card.innerHTML = `
-                        <div class="poster-holder">
-                            <span class="rate-pill"><i class='bx bxs-star'></i> ${item.rating}</span>
-                            <img src="${item.poster}" alt="${item.title}">
-                        </div>
-                        <div class="card-title">${item.title}</div>
-                        <div class="card-info">${item.year} • ${item.count} حلقات متوفرة</div>
-                    `;
-                    grid.appendChild(card);
-                }
+            const filtered = allSeries.filter(item => {
+                const matchCat = currentCat === 'all' || item.cat === currentCat;
+                const matchSearch = item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+                return matchCat && matchSearch;
             });
+
+            countEl.textContent = `${filtered.length} عمل`;
+
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="glass-3d empty-state" style="grid-column:1/-1;">
+                        <i class="bx bx-search-alt"></i>
+                        <h3>لا توجد نتائج مطابقة</h3>
+                        <p class="text-muted" style="margin:6px 0 14px;">جرّب البحث بكلمة أخرى أو اختر تصنيف "الكل".</p>
+                        <button class="btn-3d btn-primary" onclick="resetFilters()">عرض جميع الأعمال</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const saved = CinemaApp.isFav(item.file);
+                return `
+                    <article class="series-card" onclick="location.href='watch.html?s=${item.file}'">
+                        <div class="card-poster-box">
+                            <img src="${item.poster}" alt="${item.title}" loading="lazy">
+                            <div class="card-overlay-play">
+                                <div class="play-circle"><i class="bx bx-play"></i></div>
+                            </div>
+                            <span class="rate-badge"><i class="bx bxs-star"></i> ${item.rating}</span>
+                            <button class="fav-card-btn ${saved ? 'saved' : ''}" onclick="event.stopPropagation(); onCardFav('${item.file}')" title="حفظ في المفضلة">
+                                <i class="bx ${saved ? 'bxs-heart' : 'bx-heart'}"></i>
+                            </button>
+                            <span class="ep-count-tag">${item.count} حلقات</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">${item.title}</h3>
+                            <div class="card-meta">
+                                <span>${item.catName || item.cat}</span>
+                                <span>${item.year}</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
         }
 
-        function filterCat(cat, btn) {
-            currentCat = cat;
-            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+        function onCardFav(file) {
+            CinemaApp.toggleFav(file);
+            renderGrid();
+            buildHero();
+        }
+
+        function resetFilters() {
+            searchInput.value = '';
+            currentCat = 'all';
+            document.querySelectorAll('.cat-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
             renderGrid();
         }
 
-        window.onload = function() {
+        // أحداث التصنيفات والبحث
+        document.querySelectorAll('.cat-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentCat = btn.dataset.cat;
+                document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderGrid();
+            });
+        });
+
+        searchInput.addEventListener('input', renderGrid);
+        clearSearch.addEventListener('click', () => {
+            searchInput.value = '';
+            renderGrid();
+            searchInput.focus();
+        });
+
+        // التشغيل عند التحميل
+        window.addEventListener('DOMContentLoaded', async () => {
             buildHero();
             renderGrid();
-            syncEpisodeCounts();
-            setInterval(function() {
-                slideIndex++;
+            renderContinueWatching();
+            restartSlider();
+
+            if (typeof allSeries !== 'undefined') {
+                await CinemaApp.syncAllCounts(allSeries);
                 buildHero();
-            }, 4500);
-        };
+                renderGrid();
+            }
+        });
     </script>
 </body>
 </html>

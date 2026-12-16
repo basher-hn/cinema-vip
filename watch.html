@@ -1,241 +1,339 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مشاهدة المسلسل - سينما VIP</title>
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(120deg, #f8fafc 0%, #e0f2fe 50%, #f1f5f9 100%);
-            background-attachment: fixed;
-            color: #1e293b;
-            text-align: right;
-        }
-        .glass-box {
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid #ffffff;
-            border-bottom: 3px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 8px;
-            margin: 6px;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-        }
-        .top-bar {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.88);
-            border-bottom: 3px solid #0284c7;
-        }
-        .logo-text {
-            font-size: 20px;
-            font-weight: bold;
-            color: #0284c7;
-            margin: 4px 0;
-        }
-        .watch-wrap {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 6px;
-        }
-        .back-btn {
-            display: inline-block;
-            background: #ffffff;
-            color: #0f172a;
-            border: 1px solid #cbd5e1;
-            border-bottom: 3px solid #94a3b8;
-            border-radius: 6px;
-            padding: 8px 16px;
-            margin: 6px;
-            font-weight: bold;
-            text-decoration: none;
-        }
-        .player-container {
-            width: 100%;
-            background: #000000;
-            border-radius: 6px;
-            overflow: hidden;
-            margin: 6px 0;
-        }
-        video, iframe {
-            width: 100%;
-            height: 420px;
-            display: block;
-            border: none;
-        }
-        .auto-next-badge {
-            display: inline-block;
-            background: #e0f2fe;
-            color: #0369a1;
-            border: 1px solid #bae6fd;
-            border-radius: 6px;
-            padding: 4px 10px;
-            margin: 6px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .episodes-header {
-            font-size: 16px;
-            font-weight: bold;
-            color: #0f172a;
-            padding: 8px;
-            margin: 6px 0;
-            border-bottom: 2px solid #e2e8f0;
-        }
-        .numbers-grid {
-            text-align: center;
-            padding: 6px 0;
-        }
-        .num-btn {
-            display: inline-block;
-            width: 52px;
-            height: 46px;
-            line-height: 30px;
-            text-align: center;
-            background: #ffffff;
-            color: #0f172a;
-            border: 1px solid #cbd5e1;
-            border-bottom: 3px solid #94a3b8;
-            border-radius: 6px;
-            padding: 8px;
-            margin: 6px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .num-btn:hover {
-            background: #e0f2fe;
-            border-color: #38bdf8;
-            border-bottom-color: #0284c7;
-        }
-        .num-btn.playing {
-            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-            color: #ffffff;
-            border-color: #0284c7;
-            border-bottom: 3px solid #0369a1;
-            transform: scale(1.05);
-        }
-        @media (max-width: 520px) {
-            video, iframe {
-                height: 230px;
-            }
-            .num-btn {
-                width: 46px;
-                height: 42px;
-                line-height: 26px;
-                font-size: 15px;
-                margin: 5px;
-            }
-        }
-    </style>
+    <title>مشاهدة العمل - سينما VIP</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <div class="glass-box top-bar">
-        <div class="logo-text"><i class='bx bxs-film'></i> سينما VIP</div>
-    </div>
+    <header class="top-navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon"><i class="bx bxs-movie-play"></i></div>
+            <div class="brand-text">
+                <span class="brand-name">سينما VIP</span>
+                <span class="brand-sub">مشغل السينما الذكي</span>
+            </div>
+        </a>
 
-    <div class="watch-wrap">
-        <a href="index.html" class="back-btn"><i class='bx bx-right-arrow-alt'></i> رجوع للرئيسية</a>
+        <nav class="desktop-nav">
+            <a href="index.html" class="nav-link"><i class="bx bxs-home-smile"></i> الرئيسية</a>
+            <a href="shorts.html" class="nav-link"><i class="bx bxs-videos"></i> شورتس</a>
+            <a href="favorites.html" class="nav-link"><i class="bx bxs-bookmark-heart"></i> مفضلتي</a>
+        </nav>
+    </header>
 
-        <div class="glass-box">
-            <h2 id="viewTitle" style="margin: 6px; color: #0369a1; font-size: 20px;">جاري التحميل...</h2>
-            <div id="currentEpLabel" style="margin: 6px; font-size: 13px; color: #0284c7; font-weight: bold;"></div>
-            <div class="auto-next-badge"><i class='bx bx-fast-forward'></i> التشغيل التلقائي للحلقة التالية مفعّل</div>
-            
-            <div class="player-container" id="playerArea"></div>
-
-            <p id="viewDesc" style="margin: 8px 6px; font-size: 13px; color: #475569; line-height: 1.6;"></p>
+    <main class="container">
+        <div class="watch-top-actions">
+            <a href="index.html" class="btn-3d btn-glass">
+                <i class="bx bx-right-arrow-alt" style="font-size:20px;"></i> رجوع للرئيسية
+            </a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="cinemaModeBtn" class="btn-3d btn-glass">
+                    <i class="bx bx-bulb"></i> وضع السينما
+                </button>
+                <button id="favWatchBtn" class="btn-3d btn-glass">
+                    <i class="bx bx-bookmark-plus"></i> مفضلة
+                </button>
+                <button id="shareBtn" class="btn-3d btn-glass">
+                    <i class="bx bx-share-alt"></i> مشاركة
+                </button>
+            </div>
         </div>
 
-        <div class="glass-box">
-            <div class="episodes-header"><i class='bx bx-grid'></i> حلقات المسلسل</div>
-            <div class="numbers-grid" id="numbersGrid"></div>
-        </div>
-    </div>
+        <div id="watchContent" class="watch-layout">
+            <!-- صندوق المشغل -->
+            <section class="glass-3d" style="padding:18px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+                    <div>
+                        <h1 id="viewTitle" style="font-size:22px;font-weight:900;">جاري التحميل...</h1>
+                        <div id="currentEpLabel" style="font-size:13px;font-weight:800;color:var(--primary-dark);margin-top:2px;"></div>
+                    </div>
+                    <div class="toggle-pill" id="autoNextToggle">
+                        <span>تشغيل تلقائي للتالي</span>
+                        <div class="toggle-switch on" id="autoNextSwitch"></div>
+                    </div>
+                </div>
 
+                <div class="player-shell">
+                    <div id="playerArea" style="width:100%;height:100%;"></div>
+                    <div id="nextOverlay" class="next-overlay">
+                        <i class="bx bx-fast-forward-circle" style="font-size:50px;color:#38bdf8;"></i>
+                        <h3 id="nextOverlayText">الانتقال للحلقة التالية...</h3>
+                        <div style="display:flex;gap:10px;">
+                            <button class="btn-3d btn-primary" onclick="playNowNext()">تشغيل الآن</button>
+                            <button class="btn-3d btn-glass" onclick="cancelAutoNext()">إلغاء</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="player-controls-bar">
+                    <div style="display:flex;gap:10px;">
+                        <button id="prevEpBtn" class="btn-3d btn-glass"><i class="bx bx-skip-next"></i> السابقة</button>
+                        <button id="nextEpBtn" class="btn-3d btn-primary">التالية <i class="bx bx-skip-previous"></i></button>
+                    </div>
+                    <span id="metaBadges" class="soft-pill">جودة عالية HD</span>
+                </div>
+
+                <p id="viewDesc" class="series-desc" style="margin-top:14px;font-size:14px;color:var(--text-muted);line-height:1.75;"></p>
+            </section>
+
+            <!-- قائمة الحلقات -->
+            <section class="glass-3d" style="padding:18px;">
+                <div class="section-header" style="margin:0 0 8px;">
+                    <h2 class="section-title"><i class="bx bx-grid-alt"></i> جميع الحلقات</h2>
+                    <span class="section-count" id="epTotalBadge">0 حلقات</span>
+                </div>
+                <div class="ep-grid" id="numbersGrid"></div>
+            </section>
+
+            <!-- أعمال مقترحة -->
+            <section id="relatedSection" style="display:none;">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="bx bxs-sparkles"></i> قد يعجبك أيضاً</h2>
+                </div>
+                <div class="series-grid" id="relatedGrid"></div>
+            </section>
+        </div>
+    </main>
+
+    <nav class="bottom-dock">
+        <a href="index.html" class="dock-item">
+            <i class="bx bxs-home-smile"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="shorts.html" class="dock-item">
+            <i class="bx bxs-videos"></i>
+            <span>شورتس</span>
+        </a>
+        <a href="favorites.html" class="dock-item">
+            <span class="dock-badge fav-badge-count">0</span>
+            <i class="bx bxs-bookmark-heart"></i>
+            <span>مفضلتي</span>
+        </a>
+    </nav>
+
+    <script src="data/list.js"></script>
+    <script src="js/app.js"></script>
     <script>
         const params = new URLSearchParams(window.location.search);
         const seriesFile = params.get('s');
-        let currentIdx = 0;
+        const initialEpParam = parseInt(params.get('ep'), 10);
 
-        if (seriesFile) {
-            const script = document.createElement('script');
-            script.src = 'data/' + seriesFile + '.js?v=' + new Date().getTime();
-            script.onload = function() {
-                initSeriesPage();
-            };
-            script.onerror = function() {
-                document.getElementById('viewTitle').innerText = "عذراً، لم يتم العثور على هذا المسلسل!";
-            };
-            document.body.appendChild(script);
+        let activeSeriesData = null;
+        let currentIdx = 0;
+        let autoNextEnabled = true;
+        let autoNextTimer = null;
+
+        function showErrorState(msg) {
+            document.getElementById('watchContent').innerHTML = `
+                <div class="glass-3d empty-state">
+                    <i class="bx bx-error-circle" style="color:#f43f5e;"></i>
+                    <h2>${msg}</h2>
+                    <p class="text-muted" style="margin:8px 0 18px;">تأكد من اختيار فيلم أو مسلسل من القائمة الرئيسية.</p>
+                    <a href="index.html" class="btn-3d btn-primary">العودة للصفحة الرئيسية</a>
+                </div>
+            `;
         }
 
-        function initSeriesPage() {
-            document.getElementById('viewTitle').innerText = seriesData.title;
-            document.getElementById('viewDesc').innerText = seriesData.desc;
+        function updateFavButton() {
+            const btn = document.getElementById('favWatchBtn');
+            if (!btn || !seriesFile) return;
+            const saved = CinemaApp.isFav(seriesFile);
+            btn.className = `btn-3d ${saved ? 'btn-pink' : 'btn-glass'}`;
+            btn.innerHTML = `<i class="bx ${saved ? 'bxs-bookmark-heart' : 'bx-bookmark-plus'}"></i> ${saved ? 'محفوظة' : 'مفضلة'}`;
+        }
 
+        function renderEpisodeButtons() {
             const grid = document.getElementById('numbersGrid');
-            grid.innerHTML = '';
+            const watchedList = CinemaApp.getWatchedEps(seriesFile);
+            document.getElementById('epTotalBadge').textContent = `${activeSeriesData.episodes.length} حلقات`;
 
-            seriesData.episodes.forEach((link, idx) => {
-                const btn = document.createElement('button');
-                btn.className = 'num-btn' + (idx === 0 ? ' playing' : '');
-                btn.id = 'ep-btn-' + idx;
-                btn.innerText = idx + 1;
-
-                btn.onclick = function() {
-                    startEpisode(idx, false);
-                };
-                grid.appendChild(btn);
-            });
-
-            if (seriesData.episodes.length > 0) {
-                startEpisode(0, false);
-            }
+            grid.innerHTML = activeSeriesData.episodes.map((_, idx) => {
+                const isPlaying = idx === currentIdx;
+                const isWatched = watchedList.includes(idx);
+                return `
+                    <button class="ep-btn ${isPlaying ? 'playing' : ''} ${isWatched ? 'watched' : ''}" onclick="startEpisode(${idx}, false)">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
         }
 
         function startEpisode(idx, isAutoNext) {
+            cancelAutoNext();
+            if (!activeSeriesData || !activeSeriesData.episodes[idx]) return;
+
             currentIdx = idx;
             const epNum = idx + 1;
-            const url = seriesData.episodes[idx];
+            const total = activeSeriesData.episodes.length;
+            const url = activeSeriesData.episodes[idx];
 
-            document.getElementById('currentEpLabel').innerText = 'تشاهد الآن: الحلقة ' + epNum;
+            document.getElementById('currentEpLabel').textContent = `تشاهد الآن: الحلقة ${epNum} من ${total}`;
+            document.getElementById('prevEpBtn').disabled = (idx === 0);
+            document.getElementById('prevEpBtn').style.opacity = (idx === 0) ? '0.5' : '1';
+            document.getElementById('nextEpBtn').disabled = (idx >= total - 1);
+            document.getElementById('nextEpBtn').style.opacity = (idx >= total - 1) ? '0.5' : '1';
 
-            // تحديث شكل زر الحلقة النشطة
-            document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('playing'));
-            const activeBtn = document.getElementById('ep-btn-' + idx);
-            if (activeBtn) activeBtn.classList.add('playing');
+            CinemaApp.saveHistory(seriesFile, idx);
+            renderEpisodeButtons();
+
+            // تحديث الرابط بدون إعادة تحميل الصفحة
+            const newUrl = `${location.pathname}?s=${encodeURIComponent(seriesFile)}&ep=${epNum}`;
+            history.replaceState(null, '', newUrl);
 
             const area = document.getElementById('playerArea');
+            const isDirectVideo = /\.(mp4|mkv|webm)(\?.*)?$/i.test(url);
 
-            if (url.includes('.mp4') || url.includes('.mkv') || url.includes('.webm')) {
-                area.innerHTML = `<video id="mainVideo" controls ${isAutoNext ? 'autoplay' : ''} muted playsinline preload="metadata" src="${url}"></video>`;
-                
+            if (isDirectVideo) {
+                area.innerHTML = `<video id="mainVideo" controls playsinline preload="metadata" src="${url}"></video>`;
                 const vid = document.getElementById('mainVideo');
-                // عند انتهاء الحلقة الحالية، انتقل تلقائياً للحلقة التالية
-                vid.onended = function() {
-                    if (currentIdx + 1 < seriesData.episodes.length) {
-                        document.getElementById('currentEpLabel').innerText = 'انتهت الحلقة ' + epNum + '.. جاري الانتقال للحلقة ' + (epNum + 1) + '...';
-                        setTimeout(function() {
-                            startEpisode(currentIdx + 1, true);
-                        }, 1500);
-                    } else {
-                        document.getElementById('currentEpLabel').innerText = 'أكملت مشاهدة جميع الحلقات المتوفرة (' + epNum + ')';
+
+                if (isAutoNext) {
+                    vid.play().catch(() => {
+                        vid.muted = true;
+                        vid.play().catch(() => {});
+                        CinemaApp.showToast('اضغط على زر الصوت لتفعيل الصوت', 'bx-volume-mute');
+                    });
+                }
+
+                vid.onended = () => {
+                    if (autoNextEnabled && currentIdx + 1 < total) {
+                        triggerAutoNextCountdown(currentIdx + 1);
+                    } else if (currentIdx + 1 >= total) {
+                        CinemaApp.showToast('أكملت جميع الحلقات المتوفرة!', 'bxs-trophy');
                     }
                 };
             } else {
                 area.innerHTML = `<iframe src="${url}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
             }
         }
+
+        function triggerAutoNextCountdown(nextIdx) {
+            const overlay = document.getElementById('nextOverlay');
+            const text = document.getElementById('nextOverlayText');
+            let sec = 3;
+            overlay.style.display = 'flex';
+            text.textContent = `الانتقال للحلقة ${nextIdx + 1} خلال ${sec} ثوانٍ...`;
+
+            clearInterval(autoNextTimer);
+            autoNextTimer = setInterval(() => {
+                sec--;
+                if (sec <= 0) {
+                    clearInterval(autoNextTimer);
+                    overlay.style.display = 'none';
+                    startEpisode(nextIdx, true);
+                } else {
+                    text.textContent = `الانتقال للحلقة ${nextIdx + 1} خلال ${sec} ثوانٍ...`;
+                }
+            }, 1000);
+        }
+
+        function playNowNext() {
+            cancelAutoNext();
+            if (currentIdx + 1 < activeSeriesData.episodes.length) {
+                startEpisode(currentIdx + 1, true);
+            }
+        }
+
+        function cancelAutoNext() {
+            clearInterval(autoNextTimer);
+            const overlay = document.getElementById('nextOverlay');
+            if (overlay) overlay.style.display = 'none';
+        }
+
+        function renderRelated() {
+            if (typeof allSeries === 'undefined') return;
+            const others = allSeries.filter(s => s.file !== seriesFile);
+            if (!others.length) return;
+
+            document.getElementById('relatedSection').style.display = 'block';
+            document.getElementById('relatedGrid').innerHTML = others.map(item => `
+                <article class="series-card" onclick="location.href='watch.html?s=${item.file}'">
+                    <div class="card-poster-box">
+                        <img src="${item.poster}" alt="${item.title}" loading="lazy">
+                        <span class="rate-badge"><i class="bx bxs-star"></i> ${item.rating}</span>
+                        <span class="ep-count-tag">${item.count} حلقات</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">${item.title}</h3>
+                        <div class="card-meta">
+                            <span>${item.catName || item.cat}</span>
+                            <span>${item.year}</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // الأزرار التفاعلية
+        document.getElementById('cinemaModeBtn').addEventListener('click', function () {
+            document.body.classList.toggle('cinema-mode');
+            const isDark = document.body.classList.contains('cinema-mode');
+            this.innerHTML = isDark
+                ? `<i class="bx bxs-sun"></i> الوضع المشرق`
+                : `<i class="bx bx-bulb"></i> وضع السينما`;
+        });
+
+        document.getElementById('favWatchBtn').addEventListener('click', () => {
+            if (!seriesFile) return;
+            CinemaApp.toggleFav(seriesFile);
+            updateFavButton();
+        });
+
+        document.getElementById('shareBtn').addEventListener('click', () => {
+            const title = activeSeriesData ? activeSeriesData.title : 'سينما VIP';
+            CinemaApp.shareLink(title, location.href);
+        });
+
+        document.getElementById('autoNextToggle').addEventListener('click', () => {
+            autoNextEnabled = !autoNextEnabled;
+            document.getElementById('autoNextSwitch').classList.toggle('on', autoNextEnabled);
+            CinemaApp.showToast(autoNextEnabled ? 'تم تفعيل التشغيل التلقائي' : 'تم إيقاف التشغيل التلقائي', 'bx-fast-forward');
+        });
+
+        document.getElementById('prevEpBtn').addEventListener('click', () => {
+            if (currentIdx > 0) startEpisode(currentIdx - 1, false);
+        });
+
+        document.getElementById('nextEpBtn').addEventListener('click', () => {
+            if (activeSeriesData && currentIdx + 1 < activeSeriesData.episodes.length) {
+                startEpisode(currentIdx + 1, false);
+            }
+        });
+
+        // بدء تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (!seriesFile) {
+                showErrorState('لم يتم تحديد أي عمل للمشاهدة!');
+                return;
+            }
+            updateFavButton();
+            try {
+                activeSeriesData = await CinemaApp.loadSeriesData(seriesFile);
+                document.title = `${activeSeriesData.title} - سينما VIP`;
+                document.getElementById('viewTitle').textContent = activeSeriesData.title;
+                document.getElementById('viewDesc').textContent = activeSeriesData.desc || '';
+
+                if (typeof allSeries !== 'undefined') {
+                    const meta = allSeries.find(x => x.file === seriesFile);
+                    if (meta) {
+                        document.getElementById('metaBadges').textContent = `★ ${meta.rating} • ${meta.year} • ${meta.catName || meta.cat}`;
+                    }
+                }
+
+                const startIdx = (!isNaN(initialEpParam) && initialEpParam >= 1 && initialEpParam <= activeSeriesData.episodes.length)
+                    ? initialEpParam - 1
+                    : 0;
+
+                startEpisode(startIdx, false);
+                renderRelated();
+            } catch (e) {
+                showErrorState('عذراً، تعذر العثور على هذا العمل أو ملف الحلقات الخاص به!');
+            }
+        });
     </script>
 </body>
 </html>
