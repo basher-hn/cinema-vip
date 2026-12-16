@@ -1,4 +1,5 @@
-const seriesData = {
+window.SERIES_CACHE = window.SERIES_CACHE || {};
+window.SERIES_CACHE["onepiece"] = {
     title: "ون بيس - One Piece",
     desc: "رحلة لوفي وطاقم قبعة القش للوصول إلى الكنز الأسطوري.",
     episodes: [
@@ -7,3 +8,4 @@ const seriesData = {
         "https://files.catbox.moe/7wxt94.mp4"
     ]
 };
+var seriesData = window.SERIES_CACHE["onepiece"];
